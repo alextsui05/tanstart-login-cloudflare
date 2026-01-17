@@ -5,12 +5,14 @@ import {
   ChevronDown,
   ChevronRight,
   Home,
+  Info,
   Menu,
   Network,
   SquareFunction,
   StickyNote,
   X,
 } from 'lucide-react'
+import { Route as AboutRoute } from '../routes/about'
 
 export default function Header() {
   const [isOpen, setIsOpen] = useState(false)
@@ -67,6 +69,19 @@ export default function Header() {
           >
             <Home size={20} />
             <span className="font-medium">Home</span>
+          </Link>
+
+          <Link
+            to={AboutRoute.to}
+            onClick={() => setIsOpen(false)}
+            className="flex items-center gap-3 p-3 rounded-lg hover:bg-gray-800 transition-colors mb-2"
+            activeProps={{
+              className:
+                'flex items-center gap-3 p-3 rounded-lg bg-cyan-600 hover:bg-cyan-700 transition-colors mb-2',
+            }}
+          >
+            <Info size={20} />
+            <span className="font-medium">About</span>
           </Link>
 
           {/* Demo Links Start */}
